@@ -24,7 +24,7 @@ pip install -r requirements.txt
 ```
 * Build MultiScaleDeformableAttention
 ```bash
-cd <AED_HOME>
+cd <Protrack_HOME>
 cd ./models/ops
 sh ./make.sh
 ```
