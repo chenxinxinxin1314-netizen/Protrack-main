@@ -1,0 +1,57 @@
+# Python cache/build artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+build/
+dist/
+*.egg
+*.egg-info/
+
+# IDE / OS files
+.vscode/
+.idea/
+.DS_Store
+
+# Datasets, experiment outputs, and generated results
+data/
+exps/
+outputs/
+results/
+runs/
+
+# Model checkpoints and large generated files
+pretrained/
+*.pth
+*.pt
+*.ckpt
+*.pth.tar
+*.onnx
+*.engine
+*.zip
+*.tar
+*.tar.gz
+*.rar
+
+# Runtime logs and temporary files
+*.log
+*.out
+*.err
+*.tmp
+*.train
+
+# Generated media; keep documented project assets and demo media
+*.mp4
+*.avi
+*.mov
+*.jpg
+*.jpeg
+*.png
+!assets/**
+!demo/demo.mp4
+# Local scratch/backup files
+1.py
+1origin/
+.gitmodules
