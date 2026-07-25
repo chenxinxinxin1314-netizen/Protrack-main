@@ -4,7 +4,7 @@ set -euo pipefail
 GPU_ID=1
 MEM_LIMIT_MB=2000
 UTIL_LIMIT=20
-PROJECT=/data1/cx/Protrack-main
+PROJECT=/data1/cx/ProMoTrack
 RUN_DIR=$PROJECT/exps/dancetrack_baseline/run3
 CKPT=$RUN_DIR/checkpoint_last.pth
 

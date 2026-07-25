@@ -1,50 +1,50 @@
-# Protrack: Facilitating Tracking-by-Detection to the Unknown
+# ProMoTrack: Facilitating Tracking-by-Detection to the Unknown
 [![arXiv](https://img.shields.io/badge/arXiv-2409.09293-red.svg)](https://arxiv.org/abs/2409.09293)
 [![PWC](https://img.shields.io/endpoint.svg?url=https://paperswithcode.com/badge/associate-everything-detected-facilitating/multi-object-tracking-on-tao)](https://paperswithcode.com/sota/multi-object-tracking-on-tao?p=associate-everything-detected-facilitating)
 [![PWC](https://img.shields.io/endpoint.svg?url=https://paperswithcode.com/badge/associate-everything-detected-facilitating/multi-object-tracking-on-sportsmot)](https://paperswithcode.com/sota/multi-object-tracking-on-sportsmot?p=associate-everything-detected-facilitating)
 [![PWC](https://img.shields.io/endpoint.svg?url=https://paperswithcode.com/badge/associate-everything-detected-facilitating/multi-object-tracking-on-dancetrack)](https://paperswithcode.com/sota/multi-object-tracking-on-dancetrack?p=associate-everything-detected-facilitating)
 
-This repository is an official implementation of the paper [Protrack: Facilitating Tracking-by-Detection to the Unknown](https://arxiv.org/abs/2409.09293).
+This repository is an official implementation of the paper [ProMoTrack: Facilitating Tracking-by-Detection to the Unknown](https://arxiv.org/abs/2409.09293).
 
 This repository is still under development, and feel free to raise any issues at any time.
 
 ## Abstract
-Multi-object tracking (MOT) emerges as a pivotal and highly promising branch in the field of computer vision. Classical closed-vocabulary MOT (CV-MOT) methods aim to track objects of predefined categories. Recently, some open-vocabulary MOT (OV-MOT) methods have successfully addressed the problem of tracking unknown categories. However, we found that the CV-MOT and OV-MOT methods each struggle to excel in the tasks of the other. In this paper, we present a unified framework, Protrack, that simultaneously tackles CV-MOT and OV-MOT by integrating with any off-the-shelf detector and supports unknown categories. Different from existing tracking-by-detection MOT methods, Protrack gets rid of prior knowledge (e.g. motion cues) and relies solely on highly robust feature learning to handle complex trajectories in OV-MOT tasks while keeping excellent performance in CV-MOT tasks. Specifically, we model the association task as a similarity decoding problem and propose a sim-decoder with an association-centric learning mechanism. The sim-decoder calculates similarities in three aspects: spatial, temporal, and cross-clip. Subsequently, association-centric learning leverages these threefold similarities to ensure that the extracted features are appropriate for continuous tracking and robust enough to generalize to unknown categories. Compared with existing powerful OV-MOT and CV-MOT methods, Protrack achieves superior performance on TAO, SportsMOT, and DanceTrack without any prior knowledge.
+Multi-object tracking (MOT) emerges as a pivotal and highly promising branch in the field of computer vision. Classical closed-vocabulary MOT (CV-MOT) methods aim to track objects of predefined categories. Recently, some open-vocabulary MOT (OV-MOT) methods have successfully addressed the problem of tracking unknown categories. However, we found that the CV-MOT and OV-MOT methods each struggle to excel in the tasks of the other. In this paper, we present a unified framework, ProMoTrack, that simultaneously tackles CV-MOT and OV-MOT by integrating with any off-the-shelf detector and supports unknown categories. Different from existing tracking-by-detection MOT methods, ProMoTrack gets rid of prior knowledge (e.g. motion cues) and relies solely on highly robust feature learning to handle complex trajectories in OV-MOT tasks while keeping excellent performance in CV-MOT tasks. Specifically, we model the association task as a similarity decoding problem and propose a sim-decoder with an association-centric learning mechanism. The sim-decoder calculates similarities in three aspects: spatial, temporal, and cross-clip. Subsequently, association-centric learning leverages these threefold similarities to ensure that the extracted features are appropriate for continuous tracking and robust enough to generalize to unknown categories. Compared with existing powerful OV-MOT and CV-MOT methods, ProMoTrack achieves superior performance on TAO, SportsMOT, and DanceTrack without any prior knowledge.
 
 ## News🔥
-* (2024/12/10) The demo using GroundingDINO + Protrack has been released. You can track on your own video now!
+* (2024/12/10) The demo using GroundingDINO + ProMoTrack has been released. You can track on your own video now!
 * (2024/9/14) Our paper is available at [arXiv](https://arxiv.org/abs/2409.09293).
 
 ## Comming soon
 - [x] Track on your own video.
-- [ ] Deploy Protrack using TensorRT.
+- [ ] Deploy ProMoTrack using TensorRT.
 
 ## Main Results
 ### TAO Test Set
 
 | **Method** | **Training Data** | **Detector** | **Base-TETA** | **Base-AssocA** | **Novel-TETA** | **Novel-AssocA** | URL                                                                                            |
 | ---------- | ----------------- | ------------ | ------------- | --------------- | -------------- | ---------------- | ---------------------------------------------------------------------------------------------- |
-| Protrack        | TAO-train         | RegionCLIP   | 37.2          | 40.4            | 27.8           | 29.1             | ⬇️                                                                                             |
-| Protrack        | TAO-train         | Co-DETR      | 54.8          | 54.1            | 48.9           | 51.8             | [model](https://drive.google.com/file/d/1YBPGstt9slY9UZ0CgC-d_v34K5aBuEcT/view?usp=drive_link) |
+| ProMoTrack        | TAO-train         | RegionCLIP   | 37.2          | 40.4            | 27.8           | 29.1             | ⬇️                                                                                             |
+| ProMoTrack        | TAO-train         | Co-DETR      | 54.8          | 54.1            | 48.9           | 51.8             | [model](https://drive.google.com/file/d/1YBPGstt9slY9UZ0CgC-d_v34K5aBuEcT/view?usp=drive_link) |
 ### SportsMOT Test Set
 
 | **Method** | **Training Data** | **HOTA** | **IDF1** | **AssA** | **MOTA** | URL                                                                                         |
 | ---------- | ----------------- | -------- | -------- | -------- | -------- | ------------------------------------------------------------------------------------------- |
-| Protrack        | TAO-train         | 72.8     | 76.8     | 61.4     | 95.0     |                                                                                             |
-| Protrack        | SportsMOT-train   | 77.0     | 80.0     | 68.1     | 95.1     | [model](https://drive.google.com/file/d/1tHLywmmj3YZhqOtOEkjCjoyvSySdThIU/view?usp=sharing) |
+| ProMoTrack        | TAO-train         | 72.8     | 76.8     | 61.4     | 95.0     |                                                                                             |
+| ProMoTrack        | SportsMOT-train   | 77.0     | 80.0     | 68.1     | 95.1     | [model](https://drive.google.com/file/d/1tHLywmmj3YZhqOtOEkjCjoyvSySdThIU/view?usp=sharing) |
 ### DanceTrack Test Set
 
 | **Method** | **Training Data** | **HOTA** | **IDF1** | **AssA** | **MOTA** | URL                                                                                         |
 | ---------- | ----------------- | -------- | -------- | -------- | -------- | ------------------------------------------------------------------------------------------- |
-| Protrack        | TAO-train         | 55.2     | 57.0     | 37.8     | 91.0     |                                                                                             |
-| Protrack        | DanceTrack-train  | 66.6     | 69.7     | 54.3     | 92.2     | [model](https://drive.google.com/file/d/1vli10hglrE_jBbgTgoG4A5eUXMpgKDlH/view?usp=sharing) |
+| ProMoTrack        | TAO-train         | 55.2     | 57.0     | 37.8     | 91.0     |                                                                                             |
+| ProMoTrack        | DanceTrack-train  | 66.6     | 69.7     | 54.3     | 92.2     | [model](https://drive.google.com/file/d/1vli10hglrE_jBbgTgoG4A5eUXMpgKDlH/view?usp=sharing) |
 ## Installation
 The codebase is built on top of [MOTRv2](https://github.com/megvii-research/MOTRv2).
 ### Requirements
 * Install pytorch using conda (optional), PyTorch>=1.5.1, torchvision>=0.6.1
 ```bash
-conda create -n protrack python=3.8
-conda activate protrack
+conda create -n promotrack python=3.8
+conda activate promotrack
 # pytorch installation please refer to https://pytorch.org/get-started/previous-versions/
 # e.g. for cuda 11.3
 conda install pytorch==1.10.1 torchvision==0.11.2 cudatoolkit=11.3 -c pytorch -c conda-forge
@@ -190,7 +190,7 @@ python tools/eval_tao.py --ann_file path_to_annotations --res_path path_to_resul
 ### SportsMOT & DanceTrack
 You need to use [TrackEval](https://github.com/JonathonLuiten/TrackEval) for evaluation (val set).
 ```bash
-# move to the path of Protrack
+# move to the path of ProMoTrack
 cd <AED_HOME>
 # e.g. 
 # bash eval_sportsmot.sh \
@@ -203,7 +203,7 @@ bash tools/eval_sportsMOT.sh [GT path] [split txt path] [result_txt path] [outpu
 ```
 Split txt of DanceTrack can be found in [here](https://github.com/DanceTrack/DanceTrack/tree/main/dancetrack).
 
-## Demo (Protrack + GroundingDINO)
+## Demo (ProMoTrack + GroundingDINO)
 
 <img src="assets/demo.gif" width="600"/>
 
@@ -234,7 +234,7 @@ We would like to express our sincere gratitude to the following works (in no par
 If you find this work useful, please consider to cite our paper:
 ```
 @article{fang2024associate,
-  title={Protrack: Facilitating Tracking-by-Detection to the Unknown},
+  title={ProMoTrack: Facilitating Tracking-by-Detection to the Unknown},
   author={Fang, Zimeng and Liang, Chao and Zhou, Xue and Zhu, Shuyuan and Li, Xi},
   journal={arXiv preprint arXiv:2409.09293},
   year={2024}

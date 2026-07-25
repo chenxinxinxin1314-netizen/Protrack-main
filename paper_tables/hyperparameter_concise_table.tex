@@ -1,0 +1,18 @@
+\begin{table}[t]
+\centering
+\caption{Sensitivity analysis of the motion fusion weight $\lambda_m$ on the validation sets.}
+\label{tab:motion_lambda_sensitivity}
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{lccccc}
+\toprule
+Dataset & $\lambda_m$ & HOTA$\uparrow$ & AssA$\uparrow$ & IDF1$\uparrow$ & IDSW$\downarrow$ \\
+\midrule
+SportsMOT & 0.00 & 81.92 & 75.74 & 86.13 & 480 \\
+SportsMOT & 0.15 & \textbf{82.85} & \textbf{77.39} & \textbf{87.29} & \textbf{407} \\
+\midrule
+DanceTrack & 0.00 & \textbf{62.09} & \textbf{49.33} & \textbf{64.95} & 1590 \\
+DanceTrack & 0.20 & 61.26 & 48.10 & 63.97 & 1505 \\
+DanceTrack & 0.30 & 61.75 & 48.68 & 63.34 & \textbf{1265} \\
+\bottomrule
+\end{tabular}
+\end{table}

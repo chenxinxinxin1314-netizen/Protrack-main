@@ -50,7 +50,7 @@ def get_args_parser():
                         help='number of interval to print results')
     parser.add_argument('--clip_max_norm', default=1, type=float,
                         help='gradient clipping max norm')
-    parser.add_argument('--meta_arch', default='Protrack', type=str)
+    parser.add_argument('--meta_arch', default='ProMoTrack', type=str)
     parser.add_argument('--sgd', action='store_true',
                         help='use sgd optimizer, use adam otherwise')
 

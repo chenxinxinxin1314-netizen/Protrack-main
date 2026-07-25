@@ -34,7 +34,7 @@ def convert_gt_file(gt_path):
     return converted
 
 def main():
-    base_path = Path("/data1/cx/Protrack-main/data/SportsMOT/dataset")
+    base_path = Path("/data1/cx/ProMoTrack/data/SportsMOT/dataset")
     
     for split in ['train', 'val', 'test']:
         split_path = base_path / split

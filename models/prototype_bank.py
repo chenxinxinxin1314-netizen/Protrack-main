@@ -143,7 +143,7 @@ class PrototypeMemoryBank(nn.Module):
         Args:
             track_ids : (M,)  匹配到的轨迹 ID，负值忽略。
             boxes     : (M, 4) 对应的检测框，格式为 [cx, cy, w, h]，
-                        坐标已归一化到 [0, 1]（与 Protrack 内部坐标系一致）。
+                        坐标已归一化到 [0, 1]（与 ProMoTrack 内部坐标系一致）。
 
         速度更新规则:
             首次观测 → vx=vy=0（无历史可估）
@@ -241,7 +241,7 @@ class PrototypeMemoryBank(nn.Module):
             s_motion : (N, M) 运动相似度矩阵，值域 [0, 1]。
                        对于无运动记录或新轨迹，对应列全为 0。
 
-        使用方式（在 protrack.py 推理分支）:
+        使用方式（在 promotrack.py 推理分支）:
             s_motion = self.proto_bank.get_motion_similarity(
                 proposal_instances_pre.pred_boxes,   # (N, 4)
                 track_query_instances.obj_ids,        # (M,)

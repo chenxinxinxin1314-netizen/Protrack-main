@@ -16,7 +16,7 @@ from groundingdino.util.slconfig import SLConfig
 from groundingdino.util.utils import clean_state_dict, get_phrases_from_posmap
 from groundingdino.util.vl_utils import create_positive_map_from_span
 sys.path.append(os.path.join(os.path.dirname(__file__), ".."))
-from models import build_model as build_protrack
+from models import build_model as build_promotrack
 from models import RuntimeTrackerBase
 from main import get_args_parser
 from util.tool import load_model
@@ -134,7 +134,7 @@ def gen_proposals(boxes, logits):
         proposals.append([x, y, w, h, logit, i])
     return torch.as_tensor(proposals).reshape(-1, 6)
 
-def track_on_video(protrack, dino, video_path, output_dir, text_prompt, box_threshold, text_threshold, token_spans, nms_thresh):
+def track_on_video(promotrack, dino, video_path, output_dir, text_prompt, box_threshold, text_threshold, token_spans, nms_thresh):
     cap = cv2.VideoCapture(video_path)
     frame_width = int(cap.get(cv2.CAP_PROP_FRAME_WIDTH))
     frame_height = int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT))
@@ -164,7 +164,7 @@ def track_on_video(protrack, dino, video_path, output_dir, text_prompt, box_thre
         num_proposals = len(proposals)
         if track_instances is not None:
             track_instances.remove('boxes')
-        res = protrack.inference_single_image(image, (frame_height, frame_width), num_proposals, track_instances, proposals)
+        res = promotrack.inference_single_image(image, (frame_height, frame_width), num_proposals, track_instances, proposals)
         track_instances = res['track_instances']
         num_active_proposals = res['num_active_proposals']
         dt_instances = track_instances[:num_active_proposals]
@@ -217,12 +217,12 @@ if __name__ == "__main__":
     # make dir
     os.makedirs(output_dir, exist_ok=True)
     # model
-    protrack, _, _ = build_protrack(args)
+    promotrack, _, _ = build_promotrack(args)
     checkpoint = torch.load(args.resume, map_location='cpu')
-    protrack = load_model(protrack, args.resume)
-    protrack.track_base = RuntimeTrackerBase(args.val_match_high_thresh, args.val_match_low_thresh, args.miss_tolerance, args.match_high_score)
-    protrack.eval()
+    promotrack = load_model(promotrack, args.resume)
+    promotrack.track_base = RuntimeTrackerBase(args.val_match_high_thresh, args.val_match_low_thresh, args.miss_tolerance, args.match_high_score)
+    promotrack.eval()
     dino = build_groundingdino(config_file, checkpoint_path)
-    protrack = protrack.cuda()
+    promotrack = promotrack.cuda()
     dino = dino.cuda()
-    track_on_video(protrack, dino, video_path, output_dir, text_prompt, box_threshold, text_threshold, token_spans, nms_thresh)
+    track_on_video(promotrack, dino, video_path, output_dir, text_prompt, box_threshold, text_threshold, token_spans, nms_thresh)

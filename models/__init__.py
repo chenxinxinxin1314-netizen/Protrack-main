@@ -8,13 +8,13 @@
 # ------------------------------------------------------------------------
 
 from .attention import WeightAttention
-from .protrack import build as build_protrack
-from .protrack import RuntimeTrackerBase
+from .promotrack import build as build_promotrack
+from .promotrack import RuntimeTrackerBase
 
 
 def build_model(args):
     arch_catalog = {
-        'Protrack': build_protrack,
+        'ProMoTrack': build_promotrack,
     }
     assert args.meta_arch in arch_catalog, 'invalid arch: {}'.format(args.meta_arch)
     build_func = arch_catalog[args.meta_arch]

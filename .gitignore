@@ -41,6 +41,7 @@ pretrained/
 *.err
 *.tmp
 *.train
+paper_tables/efficiency_timing/
 
 # Generated media; keep documented project assets and demo media
 *.mp4

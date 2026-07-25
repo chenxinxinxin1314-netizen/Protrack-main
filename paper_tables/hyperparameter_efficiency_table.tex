@@ -1,0 +1,34 @@
+\begin{table*}[t]
+\centering
+\caption{Hyperparameter sensitivity and efficiency analysis on the validation sets. 
+For efficiency, we report the last-epoch training time per iteration and the peak GPU memory recorded in the training logs.}
+\label{tab:hyperparam_efficiency}
+\resizebox{\textwidth}{!}{
+\begin{tabular}{lcccccccccc}
+\toprule
+Dataset & Setting & $\alpha_p$ & $\lambda_m$ & $\alpha_{\mathrm{prog}}$ 
+& HOTA$\uparrow$ & AssA$\uparrow$ & MOTA$\uparrow$ & IDF1$\uparrow$ & IDSW$\downarrow$ & Efficiency \\
+\midrule
+\multicolumn{11}{c}{\textit{Hyperparameter sensitivity}} \\
+\midrule
+SportsMOT & Baseline & -- & -- & -- & 81.900 & 75.667 & 95.747 & 86.087 & 465 & -- \\
+SportsMOT & ProMoTrack & 0.2 & 0.00 & 0.0 & 80.825 & 73.619 & 95.737 & 84.004 & 498 & -- \\
+SportsMOT & ProMoTrack & 0.7 & 0.00 & 0.0 & 81.921 & 75.742 & 95.741 & 86.134 & 480 & -- \\
+SportsMOT & ProMoTrack (rerun) & 0.7 & 0.15 & 0.2 & 82.240 & 76.297 & 95.766 & 86.172 & 419 & -- \\
+SportsMOT & ProMoTrack (best) & 0.7 & 0.15 & 0.2 & \textbf{82.848} & \textbf{77.388} & \textbf{95.770} & \textbf{87.286} & \textbf{407} & -- \\
+\midrule
+DanceTrack & Baseline & -- & -- & -- & 61.374 & 48.090 & \textbf{88.857} & 64.095 & 1465 & -- \\
+DanceTrack & ProMoTrack (motion-free) & 0.7 & 0.00 & 0.0 & 61.686 & 48.569 & 88.973 & 64.664 & 1526 & -- \\
+DanceTrack & ProMoTrack & 0.7 & 0.20 & 0.0 & 61.263 & 48.100 & 88.772 & 63.969 & 1505 & -- \\
+DanceTrack & ProMoTrack & 0.7 & 0.30 & 0.0 & 61.745 & 48.682 & 88.668 & 63.339 & \textbf{1265} & -- \\
+DanceTrack & ProMoTrack (best) & 0.7 & 0.00 & 0.0 & \textbf{62.088} & \textbf{49.325} & 88.472 & \textbf{64.946} & 1590 & -- \\
+\midrule
+\multicolumn{11}{c}{\textit{Efficiency analysis}} \\
+\midrule
+SportsMOT & Baseline & -- & -- & -- & 81.900 & 75.667 & 95.747 & 86.087 & 465 & 0.448 s/it, 20334 MB \\
+SportsMOT & ProMoTrack (best) & 0.7 & 0.15 & 0.2 & 82.848 & 77.388 & 95.770 & 87.286 & 407 & 0.493 s/it, 20397 MB \\
+DanceTrack & Baseline & -- & -- & -- & 61.374 & 48.090 & 88.857 & 64.095 & 1465 & 0.521 s/it, 20600 MB \\
+DanceTrack & ProMoTrack (best) & 0.7 & 0.00 & 0.0 & 62.088 & 49.325 & 88.472 & 64.946 & 1590 & 0.500 s/it, 20634 MB \\
+\bottomrule
+\end{tabular}}
+\end{table*}

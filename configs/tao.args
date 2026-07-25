@@ -1,4 +1,4 @@
---meta_arch Protrack
+--meta_arch ProMoTrack
 --dataset_file tao
 --epochs 5
 --print_freq 500
@@ -7,15 +7,15 @@
 --lr 1e-4
 --lr_linear_proj_mult 1
 --lr_backbone 1e-4
---pretrained /home/fzm/Protrack/pretrained/r50_deformable_detr_plus_iterative_bbox_refinement-checkpoint.pth
+--pretrained /home/fzm/ProMoTrack/pretrained/r50_deformable_detr_plus_iterative_bbox_refinement-checkpoint.pth
 --batch_size 1
 --sampler_lengths 5
 --decoder_cross_self
 --clip_max_norm 10
 --save_period 9
 --mot_path /data/fzm/Datasets
---train_det_path /home/fzm/Protrack/data/detections/TAO_Co-DETR_train.json
---val_det_path /home/fzm/Protrack/data/detections/TAO_Co-DETR_val.json
+--train_det_path /home/fzm/ProMoTrack/data/detections/TAO_Co-DETR_train.json
+--val_det_path /home/fzm/ProMoTrack/data/detections/TAO_Co-DETR_val.json
 --bbox_loss_coef 0.5
 --giou_loss_coef 0.3
 --pt_weight_loss_coef 2

@@ -349,7 +349,7 @@ def _get_clones(module, N):
     return nn.ModuleList([copy.deepcopy(module) for i in range(N)])
 
 
-class Protrack(nn.Module):
+class ProMoTrack(nn.Module):
     def __init__(self, backbone, transformer, num_classes, num_feature_levels, criterion, track_embed,
                  aux_loss=True, with_box_refine=False, two_stage=False,
                  use_checkpoint=False,
@@ -1004,7 +1004,7 @@ def build(args):
     criterion.to(device)
     postprocessors = {}
 
-    model = Protrack(
+    model = ProMoTrack(
         backbone=backbone,
         transformer=transformer,
         track_embed=query_updating_layer,

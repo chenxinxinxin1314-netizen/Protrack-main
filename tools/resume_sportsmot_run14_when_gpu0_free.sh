@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-ROOT=/data1/cx/Protrack-main
+ROOT=/data1/cx/ProMoTrack
 RUN_DIR="$ROOT/exps/sportsmot/run14"
 CKPT="$RUN_DIR/checkpoint_last.pth"
 ARGS="$RUN_DIR/sportsmot.args"
