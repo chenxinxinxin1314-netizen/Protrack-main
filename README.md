@@ -1,7 +1,5 @@
 # ProMoTrack: Prototype Memory-Augmented Tracking via Global Trajectory Association
 
-[![arXiv](https://img.shields.io/badge/arXiv-2409.09293-red.svg)](https://arxiv.org/abs/2409.09293)
-
 This repository contains the implementation of **ProMoTrack**, a query-based multi-object tracking framework with prototype memory and motion-aware association for robust global trajectory association.
 
 ## Abstract
